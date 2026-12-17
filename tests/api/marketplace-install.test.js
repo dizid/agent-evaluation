@@ -12,11 +12,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 // --- Mock database module before importing handler ---
-// The handler imports `sql` from './utils/database.ts'. In the test context,
-// Vitest resolves this relative to the test file's working directory, so we
-// mock the absolute path that corresponds to the handler's import.
+// The handler imports `sql` from './utils/database.ts'. Vitest resolves mock
+// paths relative to this test file, so we point at the same module the handler
+// imports (relative paths keep the test working wherever the repo lives).
 vi.mock(
-  '/home/marc/DEV/claude/agent-evaluation/netlify/functions/utils/database.ts',
+  '../../netlify/functions/utils/database.ts',
   () => {
     const sql = vi.fn()
     return { sql, default: sql }
@@ -25,7 +25,7 @@ vi.mock(
 
 // --- Mock auth module ---
 vi.mock(
-  '/home/marc/DEV/claude/agent-evaluation/netlify/functions/utils/auth.ts',
+  '../../netlify/functions/utils/auth.ts',
   () => ({
     authenticate: vi.fn(),
     authorize: vi.fn(() => true),
@@ -33,9 +33,9 @@ vi.mock(
   })
 )
 
-import handler from '/home/marc/DEV/claude/agent-evaluation/netlify/functions/marketplace-detail.mts'
-import { sql } from '/home/marc/DEV/claude/agent-evaluation/netlify/functions/utils/database.ts'
-import { authenticate } from '/home/marc/DEV/claude/agent-evaluation/netlify/functions/utils/auth.ts'
+import handler from '../../netlify/functions/marketplace-detail.mts'
+import { sql } from '../../netlify/functions/utils/database.ts'
+import { authenticate } from '../../netlify/functions/utils/auth.ts'
 
 // Valid AuthContext returned by authenticate on success
 const MOCK_AUTH_CTX = {

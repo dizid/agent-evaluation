@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 
@@ -12,7 +13,8 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': '/home/marc/DEV/claude/agent-evaluation/src'
+      // Resolve relative to this config so tests work wherever the repo lives
+      '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   }
 })
