@@ -2,7 +2,7 @@
 import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useAuth } from '@clerk/vue'
-import { getAgents, getLeaderboard } from '@/services/api'
+import { getAgents, getLeaderboard, getPublicStats } from '@/services/api'
 import { getRatingLabel, getScoreColor } from '@/services/scoring'
 import ScoreBadge from '@/components/ui/ScoreBadge.vue'
 import DeptBadge from '@/components/ui/DeptBadge.vue'
@@ -46,12 +46,13 @@ let observer = null
 
 const { isSignedIn } = useAuth()
 
-// --- Data fetching (only when signed in — these are auth-required endpoints) ---
+// --- Data fetching ---
+// Signed in: org-scoped leaderboard + agents (auth-required endpoints).
+// Signed out: public counts-only stats (no agent names or details).
 onMounted(async () => {
   try {
     if (!isSignedIn.value) {
-      // Not signed in — skip API calls, show static content only
-      loading.value = false
+      await loadPublicStats()
       return
     }
     const [leaderboardData, agentsData] = await Promise.all([
@@ -82,6 +83,15 @@ onMounted(async () => {
   }
 })
 
+// Fill the stats bar + department cards from the public endpoint
+async function loadPublicStats() {
+  const stats = await getPublicStats()
+  totalAgents.value = Number(stats.active_agents) || 0
+  totalEvals.value = Number(stats.total_evaluations) || 0
+  avgScore.value = stats.avg_score != null ? Number(Number(stats.avg_score).toFixed(1)) : 0
+  deptAverages.value = stats.departments || []
+}
+
 onUnmounted(() => {
   if (observer) observer.disconnect()
 })
@@ -99,10 +109,13 @@ const departments = [
 
 function getDeptStats(key) {
   const dept = deptAverages.value.find(d => d.department === key)
-  const count = agents.value.filter(a => a.department === key).length
+  // Signed in: count from the org's agent list. Signed out: count from public stats.
+  const count = agents.value.length > 0
+    ? agents.value.filter(a => a.department === key).length
+    : Number(dept?.agent_count || 0)
   return {
     count,
-    avg: dept ? Number(dept.avg_score).toFixed(1) : '--'
+    avg: dept && dept.avg_score != null ? Number(dept.avg_score).toFixed(1) : '--'
   }
 }
 

@@ -151,6 +151,11 @@ export const submitEvaluation = (data) => {
   })
 }
 
+// --- Public stats (no auth needed) ---
+
+// Counts-only homepage stats for signed-out visitors (no agent names or details)
+export const getPublicStats = () => fetchWithCache('/public/stats')
+
 // --- Leaderboard ---
 
 export const getLeaderboard = (params = {}) => {
