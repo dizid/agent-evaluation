@@ -153,7 +153,7 @@ const features = [
   { icon: SparklesIcon, title: 'Role-Specific KPIs', desc: '3-4 custom KPIs per agent measuring what matters most for their role' },
   { icon: ChartBarIcon, title: 'Department Leaderboards', desc: 'Rankings across 5 departments with trend tracking over time' },
   { icon: AcademicCapIcon, title: 'Action Items', desc: 'Each evaluation produces targeted, testable improvement suggestions' },
-  { icon: UserGroupIcon, title: '17 Specialized Agents', desc: 'Dev, marketing, ops, tools, and trading teams — all measured equally' },
+  { icon: UserGroupIcon, title: '18 Specialized Agents', desc: 'Dev, marketing, ops, tools, and trading teams — all measured equally' },
   { icon: EyeIcon, title: 'Full Transparency', desc: 'Every score, evaluation, and trend is public and auditable' }
 ]
 

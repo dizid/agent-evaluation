@@ -10,6 +10,18 @@
   to = "/.netlify/functions/:splat"
   status = 200
 
+# Old alias domain. agenteval.dizid.com is a domain alias of this site, but the
+# Clerk production key only works on hirefire.dev: on the alias Clerk answers
+# 400 "origin_invalid" and the app hangs on "Loading...". Send page visits to
+# the real domain. API calls on the alias keep working: function routes
+# (config.path) are matched before redirect rules, and /api/* above comes first
+# (the /rate and /evaluate-agent commands still POST to the alias).
+[[redirects]]
+  from = "https://agenteval.dizid.com/*"
+  to = "https://hirefire.dev/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
